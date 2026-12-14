@@ -1,0 +1,991 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Семестрова контрольна робота з математики — 6 клас</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+    <!-- html2pdf.js для завантаження PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Верхня панель навігації по 8 аркушах -->
+        <header class="top-header">
+            <div class="brand">
+                <span class="brand-badge">6 клас</span>
+                <h1>Семестрова контрольна робота з математики</h1>
+            </div>
+            <nav class="sheet-tabs" id="sheetTabs" aria-label="Навігація по аркушах">
+                <button class="tab-btn active" data-page="1">1. Титульна</button>
+                <button class="tab-btn" data-page="2">2. Розділ 1</button>
+                <button class="tab-btn" data-page="3">3. Розділ 2</button>
+                <button class="tab-btn" data-page="4">4. Розділ 3</button>
+                <button class="tab-btn" data-page="5">5. Розділ 4</button>
+                <button class="tab-btn" data-page="6">6. Розділ 5</button>
+                <button class="tab-btn" data-page="7">7. Розділ 6</button>
+                <button class="tab-btn" data-page="8">8. Звіт (PDF)</button>
+            </nav>
+        </header>
+
+        <main class="sheets-wrapper">
+            <!-- АРКУШ 1: ПІБ та клас -->
+            <section class="sheet active" id="sheet-1">
+                <div class="card hero-card">
+                    <div class="hero-tag">Підсумкове оцінювання • I семестр</div>
+                    <h2>СЕМЕСТРОВА КОНТРОЛЬНА РОБОТА З МАТЕМАТИКИ</h2>
+                    <p class="subtitle">Уважно читайте умови завдань, скорочуйте дроби у відповідях та користуйтеся теоретичними підказками, якщо потрібно пригадати правило.</p>
+
+                    <div class="student-form">
+                        <div class="form-group">
+                            <label for="studentName">Прізвище та ім'я учня / учениці <span class="req">*</span></label>
+                            <input type="text" id="studentName" placeholder="Наприклад: Коваленко Софія" autocomplete="off">
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="studentClass">Клас <span class="req">*</span></label>
+                                <input type="text" id="studentClass" placeholder="Наприклад: 6-А" autocomplete="off">
+                            </div>
+                            <div class="form-group">
+                                <label for="testDate">Дата виконання</label>
+                                <input type="date" id="testDate">
+                            </div>
+                        </div>
+                        <div id="formError" class="error-msg" hidden>Будь ласка, введіть прізвище, ім'я та клас перед початком роботи!</div>
+                    </div>
+
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <strong>6 тематичних розділів</strong>
+                            <span>По 6 завдань у кожному розділі (аркуші 2–7)</span>
+                        </div>
+                        <div class="info-box">
+                            <strong>6 окремих оцінок</strong>
+                            <span>Кожен розділ оцінюється за 12-бальною шкалою</span>
+                        </div>
+                        <div class="info-box">
+                            <strong>Теоретичні підказки</strong>
+                            <span>Містять правила та формули без готових відповідей</span>
+                        </div>
+                    </div>
+
+                    <div class="sheet-footer single-right">
+                        <button class="btn btn-primary" id="startTestBtn">Розпочати роботу →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- АРКУШ 2: РОЗДІЛ 1. ОЗНАКИ ПОДІЛЬНОСТІ -->
+            <section class="sheet" id="sheet-2">
+                <div class="card">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-badge">Аркуш 2 з 8 • Оцінка №1 (макс. 12 балів)</span>
+                            <h2>РОЗДІЛ 1. ОЗНАКИ ПОДІЛЬНОСТІ</h2>
+                        </div>
+                        <div class="section-score-pill" id="pill-sec-1">Оцінка: — / 12</div>
+                    </div>
+
+                    <!-- Завдання 1.1 -->
+                    <div class="task-item" data-section="1" data-task="1">
+                        <div class="task-top">
+                            <div class="task-title"><strong>1.</strong> Із чисел <code>125, 234, 360, 415, 728, 945</code> випишіть ті, які діляться (через кому):</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-1-1')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-1-1" hidden>
+                            <strong>Теорія (Ознаки подільності):</strong>
+                            <ul>
+                                <li><b>На 2:</b> число закінчується парною цифрою (0, 2, 4, 6, 8).</li>
+                                <li><b>На 5:</b> число закінчується цифрою 0 або 5.</li>
+                                <li><b>На 10:</b> число закінчується цифрою 0.</li>
+                                <li><b>На 3 (або на 9):</b> сума цифр числа ділиться на 3 (або на 9).</li>
+                            </ul>
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• на 2:</label>
+                                <input type="text" id="t1_1_2" placeholder="напр.: 10, 20">
+                            </div>
+                            <div class="sub-input">
+                                <label>• на 3:</label>
+                                <input type="text" id="t1_1_3" placeholder="напр.: 12, 15">
+                            </div>
+                            <div class="sub-input">
+                                <label>• на 5:</label>
+                                <input type="text" id="t1_1_5" placeholder="напр.: 15, 20">
+                            </div>
+                            <div class="sub-input">
+                                <label>• на 9:</label>
+                                <input type="text" id="t1_1_9" placeholder="напр.: 18, 27">
+                            </div>
+                            <div class="sub-input">
+                                <label>• на 10:</label>
+                                <input type="text" id="t1_1_10" placeholder="напр.: 20">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Завдання 1.2 -->
+                    <div class="task-item" data-section="1" data-task="2">
+                        <div class="task-top">
+                            <div class="task-title"><strong>2.</strong> Замість зірочки поставте таку цифру, щоб число ділилося на 3 (вкажіть усі можливі цифри через кому або одну правильну):</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-1-2')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-1-2" hidden>
+                            <strong>Теорія:</strong> Знайдіть суму відомих цифр числа. Підберіть таку цифру від 0 до 9, щоб нова сума цифр ділилася націло на 3. (Зазвичай підходять 3 або 4 різні цифри з кроком 3).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 24* (цифри):</label>
+                                <input type="text" id="t1_2_a" placeholder="напр.: 0, 3, 6, 9">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 5*1 (цифри):</label>
+                                <input type="text" id="t1_2_b" placeholder="напр.: 0, 3, 6, 9">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 73*5 (цифри):</label>
+                                <input type="text" id="t1_2_c" placeholder="напр.: 0, 3, 6, 9">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Завдання 1.3 -->
+                    <div class="task-item" data-section="1" data-task="3">
+                        <div class="task-top">
+                            <div class="task-title"><strong>3.</strong> Визначте, чи є числа <code>126, 225, 342, 455</code> кратними числу 9. Поясніть відповідь.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-1-3')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-1-3" hidden>
+                            <strong>Теорія:</strong> Число кратне 9 тоді й лише тоді, коли воно ділиться на 9 без остачі, тобто сума його цифр ділиться на 9.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Числа, кратні 9 (через кому):</label>
+                                <input type="text" id="t1_3_nums" placeholder="Впишіть числа">
+                            </div>
+                            <div class="sub-input wide">
+                                <label>Коротке пояснення (суми цифр):</label>
+                                <input type="text" id="t1_3_exp" placeholder="Наприклад: сума цифр ділиться на 9...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Завдання 1.4 -->
+                    <div class="task-item" data-section="1" data-task="4">
+                        <div class="task-top">
+                            <div class="task-title"><strong>4.</strong> Знайдіть усі натуральні значення цифри <em>а</em>, за яких число <code>47а</code> ділиться на 5 і на 3 одночасно.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-1-4')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-1-4" hidden>
+                            <strong>Теорія:</strong> Щоб число ділилося на 5, остання цифра <em>а</em> має бути 0 або 5 (натуральною цифрою є лише ненульова цифра, або перевірте обидва варіанти на подільність суми цифр 4 + 7 + а на 3). Натуральні числа: 1, 2, 3, ... (0 не є натуральним).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Значення цифри а:</label>
+                                <input type="text" id="t1_4" placeholder="Введіть цифру">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Завдання 1.5 -->
+                    <div class="task-item" data-section="1" data-task="5">
+                        <div class="task-top">
+                            <div class="task-title"><strong>5.</strong> Запишіть три чотирицифрові числа, які діляться одночасно на 2, 3 і 5.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-1-5')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-1-5" hidden>
+                            <strong>Теорія:</strong> Якщо число ділиться одночасно на 2 і на 5, воно ділиться на 10 (закінчується на 0). Також сума його чотирьох цифр повинна ділитися на 3.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input wide">
+                                <label>Три чотирицифрові числа (через кому):</label>
+                                <input type="text" id="t1_5" placeholder="Наприклад: 1020, 1050, 1080">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Завдання 1.6 -->
+                    <div class="task-item" data-section="1" data-task="6">
+                        <div class="task-top">
+                            <div class="task-title"><strong>6.</strong> Замість зірочок поставте цифри так, щоб число <code>*42*</code> (доповнення числа 42 до чотирицифрового) ділилося одночасно на 2, 3 і 5. Наведіть два можливі варіанти.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-1-6')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-1-6" hidden>
+                            <strong>Теорія:</strong> Щоб число вигляду <code>*42*</code> ділилося на 2 і 5 одночасно, в кінці обов'язково ставимо цифру 0 (отримуємо <code>*420</code>). Першу зірочку обираємо так, щоб сума цифр <code>* + 4 + 2 + 0</code> ділилася на 3 (перша цифра не може бути 0).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Варіант 1:</label>
+                                <input type="text" id="t1_6_a" placeholder="Чотирицифрове число">
+                            </div>
+                            <div class="sub-input">
+                                <label>Варіант 2:</label>
+                                <input type="text" id="t1_6_b" placeholder="Інше чотирицифрове число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sheet-footer">
+                        <button class="btn btn-secondary" onclick="goToPage(1)">← Назад</button>
+                        <button class="btn btn-primary" onclick="goToPage(3)">Далі: Розділ 2 →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- АРКУШ 3: РОЗДІЛ 2. НСД І НСК -->
+            <section class="sheet" id="sheet-3">
+                <div class="card">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-badge">Аркуш 3 з 8 • Оцінка №2 (макс. 12 балів)</span>
+                            <h2>РОЗДІЛ 2. НСД І НСК</h2>
+                        </div>
+                        <div class="section-score-pill" id="pill-sec-2">Оцінка: — / 12</div>
+                    </div>
+
+                    <!-- 2.1 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>1.</strong> Знайдіть НСД чисел:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-2-1')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-2-1" hidden>
+                            <strong>Теорія (НСД):</strong> Найбільший спільний дільник (НСД) кількох натуральних чисел — це найбільше натуральне число, на яке ділиться кожне з даних чисел. Розкладіть числа на прості множники та перемножте спільні множники у найменших степенях.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• НСД(24; 36) =</label>
+                                <input type="text" id="t2_1_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• НСД(42; 56) =</label>
+                                <input type="text" id="t2_1_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2.2 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>2.</strong> Знайдіть НСК чисел:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-2-2')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-2-2" hidden>
+                            <strong>Теорія (НСК):</strong> Найменше спільне кратне (НСК) — це найменше натуральне число, яке ділиться на кожне з даних чисел. Візьміть розклад більшого числа і домножте на ті множники з меншого числа, яких не вистачає.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• НСК(12; 18) =</label>
+                                <input type="text" id="t2_2_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• НСК(15; 20) =</label>
+                                <input type="text" id="t2_2_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2.3 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>3.</strong> Розкладіть числа 84 і 126 на прості множники. Знайдіть їхній НСД.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-2-3')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-2-3" hidden>
+                            <strong>Теорія:</strong> Прості числа — це числа, які мають лише два дільники: 1 і саме себе (2, 3, 5, 7, 11, 13...). Послідовно діліть число на найменші прості дільники, доки не отримаєте 1.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Розклад 84 (напр. 2*2*3*7):</label>
+                                <input type="text" id="t2_3_84" placeholder="Множники через *">
+                            </div>
+                            <div class="sub-input">
+                                <label>Розклад 126:</label>
+                                <input type="text" id="t2_3_126" placeholder="Множники через *">
+                            </div>
+                            <div class="sub-input">
+                                <label>НСД(84; 126) =</label>
+                                <input type="text" id="t2_3_nsd" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2.4 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>4.</strong> Знайдіть НСД і НСК чисел 36 і 60.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-2-4')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-2-4" hidden>
+                            <strong>Теорія:</strong> Корисна властивість: <code>НСД(a; b) · НСК(a; b) = a · b</code>. Знайшовши НСД, можна легко перевірити НСК.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>НСД(36; 60) =</label>
+                                <input type="text" id="t2_4_nsd" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>НСК(36; 60) =</label>
+                                <input type="text" id="t2_4_nsk" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2.5 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>5.</strong> Є 48 зошитів і 60 ручок. Яку найбільшу кількість однакових наборів можна скласти, використавши всі зошити та ручки? Скільки зошитів і ручок буде в кожному наборі?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-2-5')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-2-5" hidden>
+                            <strong>Теорія:</strong> Коли предмети потрібно розподілити порівну на <em>найбільшу кількість</em> однакових груп, шукають <strong>НСД</strong> заданих чисел. Потім ділять кількість предметів на знайдений НСД.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Кількість наборів:</label>
+                                <input type="text" id="t2_5_sets" placeholder="Число">
+                            </div>
+                            <div class="sub-input">
+                                <label>Зошитів у наборі:</label>
+                                <input type="text" id="t2_5_notebooks" placeholder="Число">
+                            </div>
+                            <div class="sub-input">
+                                <label>Ручок у наборі:</label>
+                                <input type="text" id="t2_5_pens" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2.6 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>6.</strong> Два автобуси відправляються з автостанції одночасно. Перший повертається через кожні 24 хвилини, а другий — через кожні 36 хвилин. Через скільки хвилин вони знову одночасно відправляться з автостанції?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-2-6')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-2-6" hidden>
+                            <strong>Теорія:</strong> Події, що повторюються періодично, збігаються знову через проміжок часу, який дорівнює <strong>НСК</strong> їхніх періодів.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Через скільки хвилин:</label>
+                                <input type="text" id="t2_6" placeholder="Число (хв)">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sheet-footer">
+                        <button class="btn btn-secondary" onclick="goToPage(2)">← Розділ 1</button>
+                        <button class="btn btn-primary" onclick="goToPage(4)">Далі: Розділ 3 →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- АРКУШ 4: РОЗДІЛ 3. ДОДАВАННЯ І ВІДНІМАННЯ ЗВИЧАЙНИХ ДРОБІВ -->
+            <section class="sheet" id="sheet-4">
+                <div class="card">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-badge">Аркуш 4 з 8 • Оцінка №3 (макс. 12 балів)</span>
+                            <h2>РОЗДІЛ 3. ДОДАВАННЯ І ВІДНІМАННЯ ЗВИЧАЙНИХ ДРОБІВ</h2>
+                        </div>
+                        <div class="section-score-pill" id="pill-sec-3">Оцінка: — / 12</div>
+                    </div>
+
+                    <div class="format-note">Формат запису дробів: звичайний дріб пишіть через скісну риску, наприклад <code>5/7</code>; мішане число — через пробіл, наприклад <code>1 1/4</code>. Не забувайте скорочувати дроби!</div>
+
+                    <!-- 3.1 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>1.</strong> Обчисліть:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-3-1')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-3-1" hidden>
+                            <strong>Теорія:</strong> Щоб додати або відняти дроби з однаковими знаменниками, потрібно додати або відняти їхні чисельники, а знаменник залишити тим самим.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 3/7 + 2/7 =</label>
+                                <input type="text" id="t3_1_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 9/11 − 4/11 =</label>
+                                <input type="text" id="t3_1_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.2 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>2.</strong> Обчисліть:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-3-2')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-3-2" hidden>
+                            <strong>Теорія:</strong> Щоб додати або відняти дроби з різними знаменниками, спочатку зведіть їх до найменшого спільного знаменника (НСК знаменників), домноживши чисельник і знаменник на додатковий множник.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 2/3 + 1/6 =</label>
+                                <input type="text" id="t3_2_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 7/8 − 1/4 =</label>
+                                <input type="text" id="t3_2_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.3 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>3.</strong> Обчисліть:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-3-3')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-3-3" hidden>
+                            <strong>Теорія:</strong> Для знаменників 12 і 18 спільний знаменник — 36. Для знаменників 15 і 9 спільний знаменник — 45.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 5/12 + 7/18 =</label>
+                                <input type="text" id="t3_3_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 11/15 − 2/9 =</label>
+                                <input type="text" id="t3_3_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.4 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>4.</strong> Знайдіть значення виразу: <code>3/4 + 5/6 − 1/3</code>.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-3-4')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-3-4" hidden>
+                            <strong>Теорія:</strong> Зведіть усі три дроби до спільного знаменника 12. Якщо отримаєте неправильний дріб, виділіть цілу частину (наприклад, <code>1 1/4</code>).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Значення виразу:</label>
+                                <input type="text" id="t3_4" placeholder="Наприклад: 1 1/4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.5 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>5.</strong> Обчисліть: <code>2 1/3 − 1 5/6 + 3/4</code>.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-3-5')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-3-5" hidden>
+                            <strong>Теорія:</strong> Зведіть дробові частини до спільного знаменника 12. Якщо дробова частина зменшуваного менша за дробову частину від'ємника, позичте одиницю у цілої частини (<code>1 = 12/12</code>).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Значення виразу:</label>
+                                <input type="text" id="t3_5" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3.6 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>6.</strong> За перший день туристи подолали <code>3/8</code> усього маршруту, а за другий — <code>2/5</code> маршруту. Яку частину маршруту їм залишилося подолати?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-3-6')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-3-6" hidden>
+                            <strong>Теорія:</strong> Весь маршрут приймаємо за цілу одиницю (<code>1</code>). Спочатку знайдіть, яку частину маршруту подолали за два дні разом, а потім відніміть цей результат від <code>1</code>.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Частина маршруту, що залишилася:</label>
+                                <input type="text" id="t3_6" placeholder="Звичайний дріб">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sheet-footer">
+                        <button class="btn btn-secondary" onclick="goToPage(3)">← Розділ 2</button>
+                        <button class="btn btn-primary" onclick="goToPage(5)">Далі: Розділ 4 →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- АРКУШ 5: РОЗДІЛ 4. МНОЖЕННЯ ТА ДІЛЕННЯ ЗВИЧАЙНИХ ДРОБІВ -->
+            <section class="sheet" id="sheet-5">
+                <div class="card">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-badge">Аркуш 5 з 8 • Оцінка №4 (макс. 12 балів)</span>
+                            <h2>РОЗДІЛ 4. МНОЖЕННЯ ТА ДІЛЕННЯ ЗВИЧАЙНИХ ДРОБІВ</h2>
+                        </div>
+                        <div class="section-score-pill" id="pill-sec-4">Оцінка: — / 12</div>
+                    </div>
+
+                    <!-- 4.1 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>1.</strong> Виконайте множення:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-4-1')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-4-1" hidden>
+                            <strong>Теорія (Множення дробів):</strong> Добутком двох дробів є дріб, чисельник якого дорівнює добутку чисельників, а знаменник — добутку знаменників. Перед множенням скоротіть спільні множники в чисельнику та знаменнику.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 2/5 · 3/7 =</label>
+                                <input type="text" id="t4_1_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 4/9 · 3/8 =</label>
+                                <input type="text" id="t4_1_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4.2 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>2.</strong> Виконайте ділення:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-4-2')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-4-2" hidden>
+                            <strong>Теорія (Ділення дробів):</strong> Щоб поділити один дріб на інший, потрібно ділене помножити на дріб, обернений до дільника: <code>(a/b) : (c/d) = (a/b) · (d/c)</code>.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 3/4 : 2/5 =</label>
+                                <input type="text" id="t4_2_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 5/6 : 10/9 =</label>
+                                <input type="text" id="t4_2_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4.3 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>3.</strong> Обчисліть:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-4-3')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-4-3" hidden>
+                            <strong>Теорія:</strong> Щоб помножити або поділити мішані числа, спочатку перетворіть їх у неправильні дроби (цілу частину помножте на знаменник і додайте чисельник).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 2 1/3 · 3/7 =</label>
+                                <input type="text" id="t4_3_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 1 1/2 : 3/4 =</label>
+                                <input type="text" id="t4_3_b" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4.4 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>4.</strong> Знайдіть значення виразу: <code>5/8 · 4/15 + 1/3</code>.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-4-4')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-4-4" hidden>
+                            <strong>Теорія:</strong> Дотримуйтесь порядку дій: спочатку виконуємо множення (скоротивши 5 і 15, 4 і 8), а потім додаємо <code>1/3</code>.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Значення виразу:</label>
+                                <input type="text" id="t4_4" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4.5 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>5.</strong> Обчисліть: <code>(3/4 − 1/6) · 12/7</code>.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-4-5')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-4-5" hidden>
+                            <strong>Теорія:</strong> Перша дія — віднімання в дужках (спільний знаменник 12). Друга дія — множення отриманого результату на <code>12/7</code>.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Значення виразу:</label>
+                                <input type="text" id="t4_5" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4.6 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>6.</strong> Знайдіть значення виразу: <code>(2 1/4 : 1 1/2) · (3/5 + 1/10)</code>.</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-4-6')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-4-6" hidden>
+                            <strong>Теорія:</strong> 1) У перших дужках перетворіть мішані числа у неправильні дроби та виконайте ділення. 2) У других дужках зведіть дроби до знаменника 10 і додайте. 3) Перемножте результати обох дужок.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Значення виразу:</label>
+                                <input type="text" id="t4_6" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sheet-footer">
+                        <button class="btn btn-secondary" onclick="goToPage(4)">← Розділ 3</button>
+                        <button class="btn btn-primary" onclick="goToPage(6)">Далі: Розділ 5 →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- АРКУШ 6: РОЗДІЛ 5. ЗНАХОДЖЕННЯ ДРОБУ ВІД ЧИСЛА ТА ЧИСЛА ЗА ЙОГО ДРОБОМ -->
+            <section class="sheet" id="sheet-6">
+                <div class="card">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-badge">Аркуш 6 з 8 • Оцінка №5 (макс. 12 балів)</span>
+                            <h2>РОЗДІЛ 5. ЗНАХОДЖЕННЯ ДРОБУ ВІД ЧИСЛА ТА ЧИСЛА ЗА ЙОГО ДРОБОМ</h2>
+                        </div>
+                        <div class="section-score-pill" id="pill-sec-5">Оцінка: — / 12</div>
+                    </div>
+
+                    <!-- 5.1 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>1.</strong> Знайдіть:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-5-1')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-5-1" hidden>
+                            <strong>Теорія (Дріб від числа):</strong> Щоб знайти дріб від числа, потрібно це число <strong>помножити</strong> на даний дріб.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 2/5 від 30 =</label>
+                                <input type="text" id="t5_1_a" placeholder="Число">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 3/7 від 42 =</label>
+                                <input type="text" id="t5_1_b" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.2 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>2.</strong> Знайдіть число, якщо:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-5-2')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-5-2" hidden>
+                            <strong>Теорія (Число за його дробом):</strong> Щоб знайти число за даним значенням його дробу, потрібно це значення <strong>поділити</strong> на дріб.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 1/4 цього числа дорівнює 12:</label>
+                                <input type="text" id="t5_2_a" placeholder="Шукане число">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 2/3 цього числа дорівнює 18:</label>
+                                <input type="text" id="t5_2_b" placeholder="Шукане число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.3 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>3.</strong> У бібліотеці 240 книжок. <code>3/8</code> усіх книжок — пригодницька література. Скільки пригодницьких книжок у бібліотеці?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-5-3')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-5-3" hidden>
+                            <strong>Теорія:</strong> Відоме ціле (240 книжок), потрібно знайти його частину (<code>3/8</code> від 240). Використовуємо правило знаходження дробу від числа (множення).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Кількість пригодницьких книжок:</label>
+                                <input type="text" id="t5_3" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.4 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>4.</strong> За день туристи пройшли 18 км, що становить <code>3/5</code> усього запланованого маршруту. Яка довжина всього маршруту?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-5-4')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-5-4" hidden>
+                            <strong>Теорія:</strong> Відома частина шляху (18 км) та її дріб (<code>3/5</code>), потрібно знайти весь маршрут (ціле). Ділимо значення на дріб: <code>18 : 3/5</code>.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Довжина всього маршруту (км):</label>
+                                <input type="text" id="t5_4" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.5 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>5.</strong> У магазин завезли 360 кг яблук. За перший день продали <code>2/5</code> усіх яблук, а за другий — <code>1/3</code> від залишку. Скільки кілограмів яблук залишилося після двох днів?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-5-5')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-5-5" hidden>
+                            <strong>Теорія (План дій):</strong> 1) Знайдіть, скільки кг продали першого дня (<code>2/5</code> від 360). 2) Відніміть від 360, щоб знайти залишок після 1-го дня. 3) Знайдіть <code>1/3</code> від цього залишку (продано 2-го дня). 4) Відніміть від залишку продане за 2-й день.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Залишилося яблук (кг):</label>
+                                <input type="text" id="t5_5" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5.6 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>6.</strong> Учень прочитав 48 сторінок книжки, що становить <code>4/9</code> усієї книжки. Скільки сторінок йому залишилося прочитати?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-5-6')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-5-6" hidden>
+                            <strong>Теорія:</strong> Спочатку знайдіть загальну кількість сторінок у книжці за його дробом (<code>48 : 4/9</code>), а потім відніміть уже прочитані 48 сторінок.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Залишилося прочитати (сторінок):</label>
+                                <input type="text" id="t5_6" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sheet-footer">
+                        <button class="btn btn-secondary" onclick="goToPage(5)">← Розділ 4</button>
+                        <button class="btn btn-primary" onclick="goToPage(7)">Далі: Розділ 6 →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- АРКУШ 7: РОЗДІЛ 6. ВІДНОШЕННЯ ТА ПРОПОРЦІЇ -->
+            <section class="sheet" id="sheet-7">
+                <div class="card">
+                    <div class="section-header">
+                        <div>
+                            <span class="section-badge">Аркуш 7 з 8 • Оцінка №6 (макс. 12 балів)</span>
+                            <h2>РОЗДІЛ 6. ВІДНОШЕННЯ ТА ПРОПОРЦІЇ</h2>
+                        </div>
+                        <div class="section-score-pill" id="pill-sec-6">Оцінка: — / 12</div>
+                    </div>
+
+                    <!-- 6.1 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>1.</strong> Знайдіть значення відношень:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-6-1')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-6-1" hidden>
+                            <strong>Теорія (Відношення):</strong> Частку двох чисел називають їхнім відношенням. Щоб знайти значення відношення, поділіть перше число на друге (результат можна записати цілим числом, десятковим або нескоротним звичайним дробом).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 24 : 8 =</label>
+                                <input type="text" id="t6_1_a" placeholder="Відповідь">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 35 : 49 =</label>
+                                <input type="text" id="t6_1_b" placeholder="Дріб (напр. 5/7)">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 1,2 : 0,4 =</label>
+                                <input type="text" id="t6_1_c" placeholder="Відповідь">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6.2 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>2.</strong> Знайдіть невідомий член пропорції:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-6-2')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-6-2" hidden>
+                            <strong>Теорія (Основна властивість пропорції):</strong> У правильній пропорції <code>a/b = c/d</code> добуток крайніх членів дорівнює добутку середніх членів: <code>a · d = b · c</code>. Щоб знайти невідомий член, перемножте відомі діагональні члени та поділіть на третій відомий член.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• x/5 = 12/15 → x =</label>
+                                <input type="text" id="t6_2_a" placeholder="Число">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 7/14 = 3/x → x =</label>
+                                <input type="text" id="t6_2_b" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6.3 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>3.</strong> Перевірте, чи є пропорцією рівність (оберіть Так або Ні):</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-6-3')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-6-3" hidden>
+                            <strong>Теорія:</strong> Рівність <code>a/b = c/d</code> є пропорцією, якщо виконується умова <code>a · d = b · c</code> (або якщо обидва дроби після скорочення стають рівними).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• 4/6 = 10/15:</label>
+                                <select id="t6_3_a">
+                                    <option value="">— Оберіть відповідь —</option>
+                                    <option value="так">Так, є пропорцією</option>
+                                    <option value="ні">Ні, не є пропорцією</option>
+                                </select>
+                            </div>
+                            <div class="sub-input">
+                                <label>• 8/12 = 14/20:</label>
+                                <select id="t6_3_b">
+                                    <option value="">— Оберіть відповідь —</option>
+                                    <option value="так">Так, є пропорцією</option>
+                                    <option value="ні">Ні, не є пропорцією</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6.4 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>4.</strong> Розв'яжіть рівняння:</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-6-4')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-6-4" hidden>
+                            <strong>Теорія:</strong> У записі <code>a : b = c : d</code> числа <code>a</code> і <code>d</code> — крайні члени, а <code>b</code> і <code>c</code> — середні члени. Добуток крайніх членів дорівнює добутку середніх: <code>a · d = b · c</code>.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>• x : 12 = 5 : 4 → x =</label>
+                                <input type="text" id="t6_4_a" placeholder="Число">
+                            </div>
+                            <div class="sub-input">
+                                <label>• 18 : x = 6 : 5 → x =</label>
+                                <input type="text" id="t6_4_b" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6.5 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>5.</strong> Для приготування 4 однакових порцій напою потрібно 600 мл соку. Скільки мілілітрів соку потрібно для приготування 10 таких порцій?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-6-5')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-6-5" hidden>
+                            <strong>Теорія (Пряма пропорційність):</strong> Кількість порцій і об'єм соку прямо пропорційні. Складіть пропорцію: <code>4 / 10 = 600 / x</code> або знайдіть скільки мл припадає на 1 порцію і помножте на 10.
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Потрібно соку (мл):</label>
+                                <input type="text" id="t6_5" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6.6 -->
+                    <div class="task-item">
+                        <div class="task-top">
+                            <div class="task-title"><strong>6.</strong> Відстань між двома містами на карті, масштаб якої <code>1 : 500 000</code>, дорівнює 8 см. Яка справжня відстань між містами в кілометрах?</div>
+                            <button type="button" class="hint-toggle" onclick="toggleHint('h-6-6')">💡 Теоретична підказка</button>
+                        </div>
+                        <div class="hint-box" id="h-6-6" hidden>
+                            <strong>Теорія (Масштаб):</strong> Масштаб <code>1 : 500 000</code> означає, що 1 см на карті відповідає 500 000 см на місцевості. Помножте 8 см на 500 000, а потім переведіть сантиметри у кілометри (<code>1 км = 1000 м = 100 000 см</code>).
+                        </div>
+                        <div class="subtasks-grid">
+                            <div class="sub-input">
+                                <label>Справжня відстань (км):</label>
+                                <input type="text" id="t6_6" placeholder="Число">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="end-note">
+                        <strong>Кінець контрольної роботи.</strong> Перевірте обчислення, скоротіть дроби та перейдіть до звіту, щоб побачити 6 оцінок за кожну тему та завантажити PDF-документ.
+                    </div>
+
+                    <div class="sheet-footer">
+                        <button class="btn btn-secondary" onclick="goToPage(6)">← Розділ 5</button>
+                        <button class="btn btn-primary" id="finishTestBtn">Завершити та сформувати звіт →</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- АРКУШ 8: ЗВІТ ТА ЗАВАНТАЖЕННЯ PDF -->
+            <section class="sheet" id="sheet-8">
+                <div class="card report-wrapper">
+                    <div class="report-actions-top no-print">
+                        <button class="btn btn-secondary" onclick="goToPage(7)">← Повернутися до завдань</button>
+                        <div class="pdf-buttons">
+                            <button class="btn btn-outline" onclick="recalculateAll()">🔄 Оновити підрахунок</button>
+                            <button class="btn btn-primary" id="downloadPdfBtn">📥 Завантажити звіт у PDF</button>
+                        </div>
+                    </div>
+
+                    <!-- Область, яка конвертується в PDF -->
+                    <div id="pdfReportArea" class="pdf-document">
+                        <div class="pdf-header">
+                            <div class="pdf-badge">Офіційний звіт про виконання контрольної роботи</div>
+                            <h2>СЕМЕСТРОВА КОНТРОЛЬНА РОБОТА З МАТЕМАТИКИ</h2>
+                            <p class="pdf-sub">6 клас • Тематичне оцінювання за 6 розділами (максимум 12 балів за кожну тему)</p>
+                        </div>
+
+                        <div class="pdf-student-meta">
+                            <div><strong>Учень / учениця:</strong> <span id="repStudentName">—</span></div>
+                            <div><strong>Клас:</strong> <span id="repStudentClass">—</span></div>
+                            <div><strong>Дата:</strong> <span id="repDate">—</span></div>
+                            <div><strong>Середній бал:</strong> <span id="repAvgScore">—</span> / 12</div>
+                        </div>
+
+                        <h3 class="pdf-section-title">Результати за 6 темами (12-бальна шкала)</h3>
+                        <table class="grades-table">
+                            <thead>
+                                <tr>
+                                    <th>№</th>
+                                    <th>Назва розділу (теми)</th>
+                                    <th>Виконано</th>
+                                    <th>Оцінка (з 12)</th>
+                                    <th>Рівень навчальних досягнень</th>
+                                </tr>
+                            </thead>
+                            <tbody id="gradesTableBody">
+                                <!-- Заповнюється автоматично через JS -->
+                            </tbody>
+                        </table>
+
+                        <h3 class="pdf-section-title">Детальний аналіз відповідей по завданнях</h3>
+                        <div id="detailedReviewContainer" class="detailed-review">
+                            <!-- Детальний розбір по кожному розділу -->
+                        </div>
+
+                        <div class="pdf-footer">
+                            <span>Сформовано автоматично в освітньому модулі з математики (6 клас)</span>
+                            <span>Підпис вчителя: ___________________</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
