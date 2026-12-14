@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аркуш 6. Розділ 5 — Семестрова контрольна робота (6 клас)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-title">
+                <span class="badge-grade">6 КЛАС</span>
+                <h1>Семестрова контрольна робота з математики</h1>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-info">
+                    <span>Аркуш 6 з 8</span>
+                    <span id="headerStudentInfo"></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-link" onclick="saveAllInputs()">1. Учень</a><a href="page2.html" class="nav-link" onclick="saveAllInputs()">2. Подільність</a><a href="page3.html" class="nav-link" onclick="saveAllInputs()">3. НСД і НСК</a><a href="page4.html" class="nav-link" onclick="saveAllInputs()">4. Дроби (+/−)</a><a href="page5.html" class="nav-link" onclick="saveAllInputs()">5. Дроби (·/:)</a><a href="page6.html" class="nav-link active" onclick="saveAllInputs()">6. Дріб від числа</a><a href="page7.html" class="nav-link" onclick="saveAllInputs()">7. Пропорції</a><a href="page8.html" class="nav-link" onclick="saveAllInputs()">8. Звіт (PDF)</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+    
+    <section class="card">
+        <div class="sec-head">
+            <div>
+                <span class="sec-sub">Аркуш 6 з 8 • Оцінка №5 (макс. 12 балів)</span>
+                <h2>РОЗДІЛ 5. ЗНАХОДЖЕННЯ ДРОБУ ВІД ЧИСЛА ТА ЧИСЛА ЗА ЙОГО ДРОБОМ</h2>
+            </div>
+            <div class="live-grade" id="gradeBadge5">Оцінка: 0 / 12</div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>1.</strong> Знайдіть:</p>
+                <button type="button" class="btn-hint" data-target="hint-5-1">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-5-1">
+                <strong>Дріб від числа:</strong> щоб знайти дріб від числа, треба число <strong>помножити</strong> на цей дріб.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 2/5 від 30 =</label><input type="text" id="t5_1_a" placeholder="Число"></div>
+                <div class="field"><label>• 3/7 від 42 =</label><input type="text" id="t5_1_b" placeholder="Число"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>2.</strong> Знайдіть число, якщо:</p>
+                <button type="button" class="btn-hint" data-target="hint-5-2">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-5-2">
+                <strong>Число за його дробом:</strong> щоб знайти число за значенням його дробу, треба це значення <strong>поділити</strong> на дріб.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 1/4 цього числа дорівнює 12:</label><input type="text" id="t5_2_a" placeholder="Число"></div>
+                <div class="field"><label>• 2/3 цього числа дорівнює 18:</label><input type="text" id="t5_2_b" placeholder="Число"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>3.</strong> У бібліотеці 240 книжок. <code>3/8</code> усіх книжок — пригодницька література. Скільки пригодницьких книжок у бібліотеці?</p>
+                <button type="button" class="btn-hint" data-target="hint-5-3">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-5-3">
+                <strong>Правило:</strong> Шукаємо частину від відомого цілого (<code>240 · 3/8</code>).
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Кількість книжок:</label><input type="text" id="t5_3" placeholder="Число"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>4.</strong> За день туристи пройшли 18 км, що становить <code>3/5</code> усього запланованого маршруту. Яка довжина всього маршруту?</p>
+                <button type="button" class="btn-hint" data-target="hint-5-4">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-5-4">
+                <strong>Правило:</strong> Шукаємо весь маршрут за його відомою частиною (<code>18 : 3/5</code>).
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Довжина маршруту (км):</label><input type="text" id="t5_4" placeholder="Число"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>5.</strong> У магазин завезли 360 кг яблук. За перший день продали <code>2/5</code> усіх яблук, а за другий — <code>1/3</code> від залишку. Скільки кілограмів яблук залишилося після двох днів?</p>
+                <button type="button" class="btn-hint" data-target="hint-5-5">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-5-5">
+                <strong>План дій:</strong> 1) Знайдіть <code>2/5</code> від 360 кг (1-й день). 2) Знайдіть залишок після 1-го дня. 3) Знайдіть <code>1/3</code> від залишку (2-й день). 4) Відніміть продане за 2-й день від залишку.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Залишилося яблук (кг):</label><input type="text" id="t5_5" placeholder="Число"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>6.</strong> Учень прочитав 48 сторінок книжки, що становить <code>4/9</code> усієї книжки. Скільки сторінок йому залишилося прочитати?</p>
+                <button type="button" class="btn-hint" data-target="hint-5-6">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-5-6">
+                <strong>План дій:</strong> 1) Знайдіть загальну кількість сторінок у книжці (<code>48 : 4/9</code>). 2) Відніміть 48 прочитаних сторінок.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Залишилося сторінок:</label><input type="text" id="t5_6" placeholder="Число"></div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="page5.html" class="btn btn-secondary" onclick="saveAllInputs()">← Розділ 4</a>
+            <a href="page7.html" class="btn btn-primary" onclick="saveAllInputs()">Далі: Розділ 6 →</a>
+        </div>
+    </section>
+
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

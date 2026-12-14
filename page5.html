@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аркуш 5. Розділ 4 — Семестрова контрольна робота (6 клас)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-title">
+                <span class="badge-grade">6 КЛАС</span>
+                <h1>Семестрова контрольна робота з математики</h1>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-info">
+                    <span>Аркуш 5 з 8</span>
+                    <span id="headerStudentInfo"></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 62%;"></div>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-link" onclick="saveAllInputs()">1. Учень</a><a href="page2.html" class="nav-link" onclick="saveAllInputs()">2. Подільність</a><a href="page3.html" class="nav-link" onclick="saveAllInputs()">3. НСД і НСК</a><a href="page4.html" class="nav-link" onclick="saveAllInputs()">4. Дроби (+/−)</a><a href="page5.html" class="nav-link active" onclick="saveAllInputs()">5. Дроби (·/:)</a><a href="page6.html" class="nav-link" onclick="saveAllInputs()">6. Дріб від числа</a><a href="page7.html" class="nav-link" onclick="saveAllInputs()">7. Пропорції</a><a href="page8.html" class="nav-link" onclick="saveAllInputs()">8. Звіт (PDF)</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+    
+    <section class="card">
+        <div class="sec-head">
+            <div>
+                <span class="sec-sub">Аркуш 5 з 8 • Оцінка №4 (макс. 12 балів)</span>
+                <h2>РОЗДІЛ 4. МНОЖЕННЯ ТА ДІЛЕННЯ ЗВИЧАЙНИХ ДРОБІВ</h2>
+            </div>
+            <div class="live-grade" id="gradeBadge4">Оцінка: 0 / 12</div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>1.</strong> Виконайте множення:</p>
+                <button type="button" class="btn-hint" data-target="hint-4-1">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-4-1">
+                <strong>Множення дробів:</strong> перемножте чисельники та знаменники, попередньо виконавши скорочення: <code>(a/b) · (c/d) = (a·c)/(b·d)</code>.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 2/5 · 3/7 =</label><input type="text" id="t4_1_a" placeholder="Дріб"></div>
+                <div class="field"><label>• 4/9 · 3/8 =</label><input type="text" id="t4_1_b" placeholder="Дріб"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>2.</strong> Виконайте ділення:</p>
+                <button type="button" class="btn-hint" data-target="hint-4-2">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-4-2">
+                <strong>Ділення дробів:</strong> помножте перший дріб на дріб, обернений до другого: <code>(a/b) : (c/d) = (a/b) · (d/c)</code>.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 3/4 : 2/5 =</label><input type="text" id="t4_2_a" placeholder="Дріб або мішане число"></div>
+                <div class="field"><label>• 5/6 : 10/9 =</label><input type="text" id="t4_2_b" placeholder="Дріб"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>3.</strong> Обчисліть:</p>
+                <button type="button" class="btn-hint" data-target="hint-4-3">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-4-3">
+                <strong>Правило:</strong> Перетворіть мішані числа у неправильні дроби (<code>2 1/3 = 7/3</code>; <code>1 1/2 = 3/2</code>), а потім виконайте множення або ділення.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 2 1/3 · 3/7 =</label><input type="text" id="t4_3_a" placeholder="Відповідь"></div>
+                <div class="field"><label>• 1 1/2 : 3/4 =</label><input type="text" id="t4_3_b" placeholder="Відповідь"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>4.</strong> Знайдіть значення виразу: <code>5/8 · 4/15 + 1/3</code>.</p>
+                <button type="button" class="btn-hint" data-target="hint-4-4">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-4-4">
+                <strong>Порядок дій:</strong> 1) Виконайте множення <code>5/8 · 4/15</code> зі скороченням. 2) Додайте <code>1/3</code>.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Відповідь:</label><input type="text" id="t4_4" placeholder="Дріб"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>5.</strong> Обчисліть: <code>(3/4 − 1/6) · 12/7</code>.</p>
+                <button type="button" class="btn-hint" data-target="hint-4-5">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-4-5">
+                <strong>Порядок дій:</strong> Спочатку знайдіть різницю в дужках (спільний знаменник 12), потім помножте на <code>12/7</code>.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Відповідь:</label><input type="text" id="t4_5" placeholder="Відповідь"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>6.</strong> Знайдіть значення виразу: <code>(2 1/4 : 1 1/2) · (3/5 + 1/10)</code>.</p>
+                <button type="button" class="btn-hint" data-target="hint-4-6">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-4-6">
+                <strong>Порядок дій:</strong> 1) Ділення в перших дужках через неправильні дроби. 2) Додавання в других дужках (знаменник 10). 3) Множення отриманих результатів.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Відповідь:</label><input type="text" id="t4_6" placeholder="Відповідь"></div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="page4.html" class="btn btn-secondary" onclick="saveAllInputs()">← Розділ 3</a>
+            <a href="page6.html" class="btn btn-primary" onclick="saveAllInputs()">Далі: Розділ 5 →</a>
+        </div>
+    </section>
+
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

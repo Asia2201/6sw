@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аркуш 4. Розділ 3 — Семестрова контрольна робота (6 клас)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-title">
+                <span class="badge-grade">6 КЛАС</span>
+                <h1>Семестрова контрольна робота з математики</h1>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-info">
+                    <span>Аркуш 4 з 8</span>
+                    <span id="headerStudentInfo"></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 50%;"></div>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-link" onclick="saveAllInputs()">1. Учень</a><a href="page2.html" class="nav-link" onclick="saveAllInputs()">2. Подільність</a><a href="page3.html" class="nav-link" onclick="saveAllInputs()">3. НСД і НСК</a><a href="page4.html" class="nav-link active" onclick="saveAllInputs()">4. Дроби (+/−)</a><a href="page5.html" class="nav-link" onclick="saveAllInputs()">5. Дроби (·/:)</a><a href="page6.html" class="nav-link" onclick="saveAllInputs()">6. Дріб від числа</a><a href="page7.html" class="nav-link" onclick="saveAllInputs()">7. Пропорції</a><a href="page8.html" class="nav-link" onclick="saveAllInputs()">8. Звіт (PDF)</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+    
+    <section class="card">
+        <div class="sec-head">
+            <div>
+                <span class="sec-sub">Аркуш 4 з 8 • Оцінка №3 (макс. 12 балів)</span>
+                <h2>РОЗДІЛ 3. ДОДАВАННЯ І ВІДНІМАННЯ ЗВИЧАЙНИХ ДРОБІВ</h2>
+            </div>
+            <div class="live-grade" id="gradeBadge3">Оцінка: 0 / 12</div>
+        </div>
+
+        <div class="info-banner">Записуйте звичайні дроби через риску <code>/</code> (наприклад: <code>5/7</code>), а мішані числа — через пробіл (наприклад: <code>1 1/4</code>). Обов'язково скорочуйте дроби!</div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>1.</strong> Обчисліть:</p>
+                <button type="button" class="btn-hint" data-target="hint-3-1">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-3-1">
+                <strong>Правило:</strong> При додаванні/відніманні дробів з однаковими знаменниками додають/віднімають чисельники, а знаменник залишають без змін.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 3/7 + 2/7 =</label><input type="text" id="t3_1_a" placeholder="Дріб"></div>
+                <div class="field"><label>• 9/11 − 4/11 =</label><input type="text" id="t3_1_b" placeholder="Дріб"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>2.</strong> Обчисліть:</p>
+                <button type="button" class="btn-hint" data-target="hint-3-2">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-3-2">
+                <strong>Правило:</strong> Зведіть дроби до спільного знаменника (для 3 і 6 це 6; для 8 і 4 це 8).
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 2/3 + 1/6 =</label><input type="text" id="t3_2_a" placeholder="Дріб"></div>
+                <div class="field"><label>• 7/8 − 1/4 =</label><input type="text" id="t3_2_b" placeholder="Дріб"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>3.</strong> Обчисліть:</p>
+                <button type="button" class="btn-hint" data-target="hint-3-3">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-3-3">
+                <strong>Підказка:</strong> НСК(12; 18) = 36; НСК(15; 9) = 45.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>• 5/12 + 7/18 =</label><input type="text" id="t3_3_a" placeholder="Дріб"></div>
+                <div class="field"><label>• 11/15 − 2/9 =</label><input type="text" id="t3_3_b" placeholder="Дріб"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>4.</strong> Знайдіть значення виразу: <code>3/4 + 5/6 − 1/3</code>.</p>
+                <button type="button" class="btn-hint" data-target="hint-3-4">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-3-4">
+                <strong>Правило:</strong> Спільний знаменник для 4, 6 і 3 дорівнює 12. Не забудьте скоротити отриманий дріб та виділити цілу частину.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Відповідь:</label><input type="text" id="t3_4" placeholder="напр.: 1 1/4"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>5.</strong> Обчисліть: <code>2 1/3 − 1 5/6 + 3/4</code>.</p>
+                <button type="button" class="btn-hint" data-target="hint-3-5">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-3-5">
+                <strong>Правило:</strong> Зведіть дробові частини до спільного знаменника 12. Якщо дробова частина першого числа менша за дробову частину другого, позичте 1 у цілої частини (<code>1 = 12/12</code>).
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Відповідь:</label><input type="text" id="t3_5" placeholder="Відповідь"></div>
+            </div>
+        </div>
+
+        <div class="task-card">
+            <div class="task-header">
+                <p><strong>6.</strong> За перший день туристи подолали <code>3/8</code> усього маршруту, а за другий — <code>2/5</code> маршруту. Яку частину маршруту їм залишилося подолати?</p>
+                <button type="button" class="btn-hint" data-target="hint-3-6">💡 Теорія</button>
+            </div>
+            <div class="hint-panel" id="hint-3-6">
+                <strong>Алгоритм:</strong> Увесь маршрут — це <code>1</code>. Відніміть від <code>1</code> суму подоланих частин за два дні: <code>1 − (3/8 + 2/5)</code>.
+            </div>
+            <div class="inputs-grid">
+                <div class="field"><label>Залишилося подолати:</label><input type="text" id="t3_6" placeholder="Дріб"></div>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <a href="page3.html" class="btn btn-secondary" onclick="saveAllInputs()">← Розділ 2</a>
+            <a href="page5.html" class="btn btn-primary" onclick="saveAllInputs()">Далі: Розділ 4 →</a>
+        </div>
+    </section>
+
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>

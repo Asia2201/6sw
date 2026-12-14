@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аркуш 8. Звіт (PDF) — Семестрова контрольна робота (6 клас)</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Lora:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-title">
+                <span class="badge-grade">6 КЛАС</span>
+                <h1>Семестрова контрольна робота з математики</h1>
+            </div>
+            <div class="progress-bar-wrap">
+                <div class="progress-info">
+                    <span>Аркуш 8 з 8</span>
+                    <span id="headerStudentInfo"></span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+            </div>
+            <nav class="top-nav">
+                <a href="index.html" class="nav-link" onclick="saveAllInputs()">1. Учень</a><a href="page2.html" class="nav-link" onclick="saveAllInputs()">2. Подільність</a><a href="page3.html" class="nav-link" onclick="saveAllInputs()">3. НСД і НСК</a><a href="page4.html" class="nav-link" onclick="saveAllInputs()">4. Дроби (+/−)</a><a href="page5.html" class="nav-link" onclick="saveAllInputs()">5. Дроби (·/:)</a><a href="page6.html" class="nav-link" onclick="saveAllInputs()">6. Дріб від числа</a><a href="page7.html" class="nav-link" onclick="saveAllInputs()">7. Пропорції</a><a href="page8.html" class="nav-link active" onclick="saveAllInputs()">8. Звіт (PDF)</a>
+            </nav>
+        </div>
+    </header>
+    <main class="container">
+    
+    <section class="card">
+        <div class="report-toolbar">
+            <a href="page7.html" class="btn btn-secondary">← Повернутися до завдань</a>
+            <div class="toolbar-right">
+                <button type="button" class="btn btn-outline" id="btnRecalc">🔄 Оновити оцінки</button>
+                <button type="button" class="btn btn-primary" id="btnDownloadPdf">📥 Завантажити звіт (PDF)</button>
+            </div>
+        </div>
+
+        <div id="reportPrintable" class="pdf-sheet">
+            <div class="pdf-top">
+                <span class="pdf-tag">Підсумковий звіт • 6 клас</span>
+                <h2>СЕМЕСТРОВА КОНТРОЛЬНА РОБОТА З МАТЕМАТИКИ</h2>
+                <p>Результати тематичного оцінювання за 6 розділами (максимум 12 балів за кожну тему)</p>
+            </div>
+
+            <div class="meta-grid">
+                <div><strong>Учень / учениця:</strong> <span id="outName">—</span></div>
+                <div><strong>Клас:</strong> <span id="outClass">—</span></div>
+                <div><strong>Дата виконання:</strong> <span id="outDate">—</span></div>
+                <div><strong>Середній бал за 6 тем:</strong> <span id="outAvg">—</span> / 12</div>
+            </div>
+
+            <h3 class="sub-heading">Оцінки за 6 темами (12-бальна шкала)</h3>
+            <table class="summary-table">
+                <thead>
+                    <tr>
+                        <th>№</th>
+                        <th>Тема розділу</th>
+                        <th>Набрані бали</th>
+                        <th>Оцінка (з 12)</th>
+                        <th>Рівень досягнень</th>
+                    </tr>
+                </thead>
+                <tbody id="gradesBody"></tbody>
+            </table>
+
+            <h3 class="sub-heading">Деталізація відповідей за завданнями</h3>
+            <div id="detailsContainer"></div>
+
+            <div class="pdf-sign">
+                <span>Сформовано автоматично • Математика 6 клас</span>
+                <span>Оцінку перевірив(ла): ___________________</span>
+            </div>
+        </div>
+    </section>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    </main>
+    <script src="js/app.js"></script>
+</body>
+</html>
